@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Appointment</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #00b4d8, #0077b6); /* Soft blue gradient */
+      font-family: 'Arial', sans-serif;
+      color: #f1f1f1;
+      transition: background 0.5s ease;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.5); /* Semi-transparent header */
+      padding: 2rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #f1f1f1;
+    }
+
+    .appointment-page {
+      padding: 30px 15px;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 auto;
+      gap: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 20px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      border: 2px solid #0077b6;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #00b4d8; /* Lighter blue on focus */
+    }
+
+    button {
+      background: #00b4d8;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #0077b6; /* Darker blue on hover */
+      transform: translateY(-3px);
+    }
+
+    #confirmation {
+      background: rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      color: #f1f1f1;
+    }
+
+    #confirmation h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: #00b4d8; /* Accent blue for confirmation */
+    }
+
+    #confirmation p {
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Book Your Appointment</h1>
+  </header>
+
+  <main class="appointment-page">
+    <form id="appointment-form" onsubmit="return submitAppointment()">
+      <input type="text" id="name" placeholder="Name" required>
+      <input type="number" id="age" placeholder="Age" required>
+      <input type="date" id="date" required>
+      <input type="time" id="time" required>
+      <input type="tel" id="mobile" placeholder="Mobile Number" required>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <div id="confirmation" style="display:none;">
+      <h2>Appointment Confirmed!</h2>
+      <p>Thank you for booking. We will contact you soon.</p>
+    </div>
+  </main>
+</body>
+</html>

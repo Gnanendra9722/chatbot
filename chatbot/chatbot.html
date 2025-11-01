@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HealthBot Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+
+  <style>
+    body {
+      background: #f4f1f1; /* Light neutral background */
+      font-family: 'Arial', sans-serif;
+      color: #333;
+    }
+
+    header {
+      background: #f8e4d8; /* Soft peach background */
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #ff8a00; /* Warm yellow */
+    }
+
+    .chat-page {
+      padding: 20px 10px;
+      text-align: center;
+      min-height: 60vh;
+    }
+
+    #chat-box {
+      width: 90%;
+      height: 250px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      overflow-y: auto;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    #user-input {
+      width: 70%;
+      padding: 8px 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ff8a00;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    #user-input:focus {
+      border-color: #ff6f00; /* Slightly darker orange on focus */
+    }
+
+    button {
+      background: #ff8a00;
+      padding: 8px 18px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff6f00;
+    }
+
+    .button-container {
+      margin-top: 15px;
+    }
+
+    .chat-message {
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      background-color: #ff8a00;
+      color: white;
+      display: inline-block;
+      max-width: 80%;
+    }
+
+    .bot-message {
+      background-color: #ff6f00; /* Slightly darker orange */
+    }
+
+    .user-message {
+      background-color: #ffb3b3; /* Soft pastel pink for user messages */
+      align-self: flex-end;
+    }
+
+    .chat-box-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HealthBot Chat</h1>
+  </header>
+
+  <main class="chat-page">
+    <div class="chat-box-container">
+      <div id="chat-box"></div>
+    </div>
+
+    <div class="button-container">
+      <input type="text" id="user-input" placeholder="Describe your symptoms..." />
+      <button onclick="sendMessage()">Send</button>
+      <button onclick="bookAppointment()">Book Appointment</button>
+    </div>
+  </main>
+</body>
+</html>
